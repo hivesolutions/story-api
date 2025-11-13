@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Story API
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Story API.
 #
@@ -22,16 +22,7 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -45,10 +36,8 @@ BASE_URL = "https://story.bemisc.com/api/"
 """ The default base URL to be used when no other
 base URL value is provided to the constructor """
 
-class API(
-    appier.API,
-    object.ObjectAPI
-):
+
+class API(appier.API, object.ObjectAPI):
     """
     Implementation of the Story API specification
     for a simplified python client usage.
@@ -64,18 +53,19 @@ class API(
         self,
         method,
         url,
-        data = None,
-        data_j = None,
-        data_m = None,
-        headers = None,
-        params = None,
-        mime = None,
-        kwargs = None
+        data=None,
+        data_j=None,
+        data_m=None,
+        headers=None,
+        params=None,
+        mime=None,
+        kwargs=None,
     ):
         auth = kwargs.pop("auth", True)
-        if auth and self.key: headers["X-Secret-Key"] = self.key
+        if auth and self.key:
+            headers["X-Secret-Key"] = self.key
 
     def ping(self):
         url = self.base_url + "ping"
-        contents = self.get(url, auth = False)
+        contents = self.get(url, auth=False)
         return contents
